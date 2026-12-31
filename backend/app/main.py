@@ -1,3 +1,8 @@
+import sys
+from pathlib import path
+ROOT_DIR = Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT_DIR))
+
 import json
 from datetime import datetime, timezone
 from pathlib import Path
