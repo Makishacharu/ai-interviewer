@@ -1,0 +1,70 @@
+export type User = { id: number; name: string; email: string };
+export type CandidateProfile = {
+  user_id: number;
+  phone_number: string | null;
+  location: string | null;
+  target_role: string | null;
+  years_experience: string | null;
+  education: string | null;
+  graduation_year: string | null;
+  linkedin_url: string | null;
+  github_url: string | null;
+  portfolio_url: string | null;
+  skills: string | null;
+  professional_summary: string | null;
+};
+export type Resume = {
+  id: number;
+  filename: string;
+  text: string;
+  parsed_data: Record<string, string | string[]>;
+};
+export type Interview = {
+  id: number;
+  role: string;
+  experience: string;
+  difficulty: string;
+  mode: "text" | "video" | "chat";
+  duration_minutes: number;
+  status: string;
+  score: number | null;
+  created_at: string;
+  completed_at: string | null;
+};
+export type Feedback = {
+  score: number;
+  dimensions: Record<string, number>;
+  evidence: string[];
+  correct_points: string[];
+  missing_points: string[];
+  incorrect_points: string[];
+  improvement_tip: string;
+  stronger_answer: string;
+  provider: string;
+  evaluation_method?: string;
+  sources?: string[];
+};
+export type ReportAnswer = {
+  question: string;
+  answer: string;
+  score: number;
+  skipped: boolean;
+  is_followup: boolean;
+  feedback: Partial<Feedback>;
+};
+export type InterviewReport = {
+  id: number;
+  role: string;
+  difficulty: string;
+  mode: string;
+  score: number;
+  answers: ReportAnswer[];
+  strengths: string[];
+  improvements: string[];
+  skill_scores: Record<string, number>;
+  resume_tips: string[];
+  learning_plan: string[];
+  previous_score: number | null;
+  score_change: number | null;
+  provider: string;
+};
